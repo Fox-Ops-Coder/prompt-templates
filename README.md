@@ -10,10 +10,11 @@ These files are prompts, not an application. There are no dependencies to instal
 | --- | --- | --- | --- |
 | `Implementation-Plan-Prompt.md` | Generate a phased, task-level implementation plan without inventing missing requirements. | `<ProjectName>-Description.md` | `<ProjectName>-Implementation-Plan.md` |
 | `Workflow.md` | Execute the implementation plan one approved work item at a time. | Project description and implementation plan | Approved code changes, verification results, and optionally a commit |
+| `Quick-Fix.md` | Diagnose and implement a localized, low-risk fix in a lightweight loop. | Fix request describing the issue or defect | Corrected code and focused verification |
 
 ## Before you start
 
-Both templates use `<ProjectName>-Description.md` for the project description. Replace `<ProjectName>` with a consistent project identifier throughout the relevant inputs. The `@` prefix in the workflow is the file-reference syntax used by the template.
+The two planning/execution templates use `<ProjectName>-Description.md` for the project description. Replace `<ProjectName>` with a consistent project identifier throughout the relevant inputs. The `@` prefix in the workflow is the file-reference syntax used by the template. `Quick-Fix.md` instead takes a single fix request and needs no project description.
 
 ## Usage
 
@@ -63,6 +64,10 @@ After implementation, the lead inspects the actual diff, independently runs feas
 Only explicit approval of the implemented changes permits staging and committing. The workflow stages only approved files, uses Conventional Commits, reports the commit hash, and does not push unless separately requested.
 
 The next work item returns to Stage 1. Requested implementation changes return to review and repair; material scope or architecture changes require replanning and renewed approval.
+
+### Quick fixes
+
+For a localized, low-risk fix — a defect, regression, small build or configuration correction, or focused test repair — use `Quick-Fix.md` instead of the full planning workflow. Replace the fix-request placeholder with the issue description and run the prompt. It follows the same approval, verification, and commit-gate principles, but skips the phased plan. If diagnosis shows the issue is not a minor fix, it stops and routes back to the full workflow.
 
 ## Approval gates
 
