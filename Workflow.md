@@ -40,7 +40,7 @@ After I explicitly approve the work-item plan:
 3. Treat **Reasoning effort** and **Delegation** as recommendations unless the harness explicitly supports enforcing them. Do not invent agent types, tools, permissions, or routing controls.
 4. If delegating, ensure the executor can access the complete approved plan. Use a harness-supported native plan reference, provide the approved plan directly, or export it to a workspace-accessible file when necessary; a reference alone is insufficient if the executor cannot resolve it. Complete any deferred export before execution. Also provide a task-specific handoff containing:
 
-- Repository root, approved task IDs or feature scope, and relevant source documents.
+- Repository root, approved task IDs or feature scope, and the complete approved work-item plan content. Do not pass paths to `@<ProjectName>-Description.md` or `@<ProjectName>-Implementation-Plan.md` unless they are needed for an unresolved ambiguity or the lead explicitly instructs it.
 - Resolved clarification decisions and remaining blockers.
 - Allowed file ownership, shared-file restrictions, and any worktree/isolation arrangements.
 - Required acceptance checks and verification commands.
@@ -57,7 +57,7 @@ After I explicitly approve the work-item plan:
 > **Approved scope:** `<TASK_IDS_OR_FEATURE_SCOPE>`
 >
 > **Execution contract:**
-> 1. **Read-only specification:** Read the complete approved plan and inspect related code before editing. Do not modify the authoritative work-item plan or overall implementation plan. If either needs correction, report the issue to the lead.
+> 1. **Self-contained specification:** Treat the provided approved work-item plan and your inspection of the assigned code area as the complete specification. Do not read the overall implementation plan or broader project structure documents unless the lead explicitly instructs you to inspect a specific section; rely on the resolved clarifications already embedded in the approved plan. Do not modify any plan files. If the approved plan needs correction, report the issue to the lead.
 > 2. **Bounded scope:** Complete the approved scope without unrequested features or unrelated refactoring. Preserve pre-existing and unrelated working-tree changes.
 > 3. **Bounded discretion:** Follow established codebase conventions for low-risk local implementation details and record consequential choices. Do not silently make material deviations involving architecture, public contracts, runtime behavior, data integrity, security, scope, or acceptance criteria.
 > 4. **Material blockers:** If requirements materially conflict with the codebase or remain ambiguous, pause the affected work and report the conflict, evidence, and options. Continue other work only if it is independent and safe. Do not guess through architectural or product decisions.
