@@ -8,7 +8,7 @@ These files are prompts/skills, not an application. There are no dependencies to
 
 | File | Kind | Purpose | Main input | Main output |
 | --- | --- | --- | --- | --- |
-| `Implementation-Plan-Prompt.md` | Prompt | Generate a phased, task-level implementation plan without inventing missing requirements. | `<ProjectName>-Description.md` | `<ProjectName>-Implementation-Plan.md` |
+| `arch-to-plan/SKILL.md` | Skill | Generate a phased, task-level implementation plan without inventing missing requirements. | `<ProjectName>-Description.md` | `<ProjectName>-Implementation-Plan.md` |
 | `sprint-orchestrator/SKILL.md` | Skill | Execute the implementation plan one approved work item at a time. | Project description and implementation plan | Approved code changes, verification results, and optionally a commit |
 | `quick-fix/SKILL.md` | Skill | Diagnose and implement a localized, low-risk fix in a lightweight loop. | Fix request describing the issue or defect | Corrected code and focused verification |
 
@@ -17,6 +17,16 @@ These files are prompts/skills, not an application. There are no dependencies to
 The two planning/execution templates use `<ProjectName>-Description.md` for the project description. Replace `<ProjectName>` with a consistent project identifier throughout the relevant inputs. The `@` prefix in the workflow is the file-reference syntax used by the template. The `quick-fix` skill instead takes a single fix request and needs no project description.
 
 ## Skills
+
+### `arch-to-plan`
+
+Generates a phased, task-level implementation plan from a project description document, without inventing missing requirements (they become `[TODO / Needs Clarification]` entries). The project description file is passed as the skill argument. See `arch-to-plan/README.md` for usage.
+
+Usage:
+
+```
+/arch-to-plan <project-description-file>
+```
 
 ### `sprint-orchestrator`
 
@@ -40,7 +50,7 @@ Create a project description that covers the architecture, responsibilities, con
 
 ### 2. Generate the overall implementation plan
 
-Run `Implementation-Plan-Prompt.md` with the project description available. It should produce `<ProjectName>-Implementation-Plan.md` containing only the plan Markdown.
+Run the `arch-to-plan` skill with the project description available. It should produce `<ProjectName>-Implementation-Plan.md` containing only the plan Markdown.
 
 The generated plan includes:
 

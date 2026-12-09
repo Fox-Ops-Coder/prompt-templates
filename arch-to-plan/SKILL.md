@@ -1,4 +1,17 @@
-Analyze the project description and architecture in the file "<ProjectName>-Description.md".
+---
+name: arch-to-plan
+description: Analyze a project description document and generate a detailed, phased, task-level implementation plan saved as <ProjectName>-Implementation-Plan.md. Use when the user wants to turn an architecture/requirements document into a developer-ready implementation plan with atomic tasks, dependencies, and advisory execution metadata.
+---
+
+### Project-specific input
+
+- **Project description:** `$1` — path to the project description file (e.g. `@MyApp-Description.md`), or a document attached directly in the conversation context.
+
+If neither a file path nor an attached document is provided, ask for it. Everything below is project-independent.
+
+---
+
+Analyze the project description and architecture in the given file.
 
 Based strictly on this document, create a detailed, step-by-step implementation plan.
 Save the plan as `<ProjectName>-Implementation-Plan.md`. The file must contain only the implementation-plan Markdown, without surrounding commentary.
@@ -9,7 +22,7 @@ After saving the file, return its path. If file creation is unavailable, output 
 2. **Granular Tasks:** Break each phase down into actionable, atomic tasks (formatted as Markdown checkboxes `- [ ]`). Each task should take roughly 2–6 hours of development time.
 3. **Task Details:** For every task, briefly specify:
    - Target files/modules to create or modify (referencing the structure from the file).
-   - Key technical requirements or edge cases to handle.
+   - Key technical requirements, edge cases to handle, and minimal verification criteria (e.g., unit test, type check, or observable behavior) to confirm completion.
    - Dependencies (if a task relies on another task being completed first).
 4. **Preliminary Execution Metadata:** For every task, also include:
    - **Execution hint:** A concise recommendation for how the task should be executed, such as `main agent preferred`, `delegation optional`, `specialist candidate`, or `main implementation plus independent review`. Include a brief rationale based on task complexity, architectural coupling, risk, specialization, and potential parallelism.
@@ -51,7 +64,7 @@ Derive phase names and task content from the source document. Do not reuse place
 
 - [ ] **P1-T1 — <Action-oriented task title> (<estimated effort>)**
   - **Target:** <Files/modules to create or modify; state unknowns explicitly.>
-  - **Requirements:** <Required behavior and technical constraints.>
+  - **Requirements:** <Required behavior, technical constraints, and minimal verification criteria.>
   - **Edge cases / clarification:** <Relevant edge cases and clarification IDs, or `None`.>
   - **Dependencies:** <Task IDs and blocking clarification IDs, or `None`.>
   - **Execution hint:** <Preliminary recommendation and concise rationale.>
