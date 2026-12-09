@@ -1,22 +1,28 @@
 # AI Development Workflow Templates
 
-Reusable Markdown prompts for turning a project description into a detailed implementation plan, then executing that plan through explicit approval, verification, and commit gates.
+Reusable AI skills and prompts for turning a project description into a detailed implementation plan, then executing that plan through explicit approval, verification, and commit gates.
 
-These files are prompts, not an application. There are no dependencies to install or build commands to run.
+These files are prompts/skills, not an application. There are no dependencies to install or build commands to run.
 
 ## Included templates
 
-| File | Purpose | Main input | Main output |
-| --- | --- | --- | --- |
-| `Implementation-Plan-Prompt.md` | Generate a phased, task-level implementation plan without inventing missing requirements. | `<ProjectName>-Description.md` | `<ProjectName>-Implementation-Plan.md` |
-| `Workflow.md` | Execute the implementation plan one approved work item at a time. | Project description and implementation plan | Approved code changes, verification results, and optionally a commit |
-| `Quick-Fix.md` | Diagnose and implement a localized, low-risk fix in a lightweight loop. | Fix request describing the issue or defect | Corrected code and focused verification |
+| File | Kind | Purpose | Main input | Main output |
+| --- | --- | --- | --- | --- |
+| `Implementation-Plan-Prompt.md` | Prompt | Generate a phased, task-level implementation plan without inventing missing requirements. | `<ProjectName>-Description.md` | `<ProjectName>-Implementation-Plan.md` |
+| `Quick-Fix.md` | Prompt | Diagnose and implement a localized, low-risk fix in a lightweight loop. | Fix request describing the issue or defect | Corrected code and focused verification |
+| `sprint-orchestrator/SKILL.md` | Skill | Execute the implementation plan one approved work item at a time. | Project description and implementation plan | Approved code changes, verification results, and optionally a commit |
 
 ## Before you start
 
 The two planning/execution templates use `<ProjectName>-Description.md` for the project description. Replace `<ProjectName>` with a consistent project identifier throughout the relevant inputs. The `@` prefix in the workflow is the file-reference syntax used by the template. `Quick-Fix.md` instead takes a single fix request and needs no project description.
 
-## Usage
+## Skills
+
+### `sprint-orchestrator`
+
+Runs the full Plan → Route and Execute → Review → Commit loop, one approved work item at a time, with explicit approval gates before implementation, before staging, and before committing. The project description, implementation plan, and initial task IDs are passed as arguments (or discovered from `*-Description.md` / `*-Implementation-Plan.md`). See `sprint-orchestrator/README.md` for details.
+
+## Usage (prompts)
 
 ### 1. Prepare the project description
 
@@ -39,7 +45,7 @@ Task IDs use the form `P<phase-number>-T<task-number>`, such as `P1-T1`.
 
 ### 3. Configure the execution workflow
 
-Edit only the values in **Project-specific inputs** at the top of `Workflow.md`:
+Invoke the `sprint-orchestrator` skill with the project-specific arguments:
 
 - Set the project description path.
 - Set the generated implementation plan path.
