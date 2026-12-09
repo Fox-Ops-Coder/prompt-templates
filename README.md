@@ -9,18 +9,28 @@ These files are prompts/skills, not an application. There are no dependencies to
 | File | Kind | Purpose | Main input | Main output |
 | --- | --- | --- | --- | --- |
 | `Implementation-Plan-Prompt.md` | Prompt | Generate a phased, task-level implementation plan without inventing missing requirements. | `<ProjectName>-Description.md` | `<ProjectName>-Implementation-Plan.md` |
-| `Quick-Fix.md` | Prompt | Diagnose and implement a localized, low-risk fix in a lightweight loop. | Fix request describing the issue or defect | Corrected code and focused verification |
 | `sprint-orchestrator/SKILL.md` | Skill | Execute the implementation plan one approved work item at a time. | Project description and implementation plan | Approved code changes, verification results, and optionally a commit |
+| `quick-fix/SKILL.md` | Skill | Diagnose and implement a localized, low-risk fix in a lightweight loop. | Fix request describing the issue or defect | Corrected code and focused verification |
 
 ## Before you start
 
-The two planning/execution templates use `<ProjectName>-Description.md` for the project description. Replace `<ProjectName>` with a consistent project identifier throughout the relevant inputs. The `@` prefix in the workflow is the file-reference syntax used by the template. `Quick-Fix.md` instead takes a single fix request and needs no project description.
+The two planning/execution templates use `<ProjectName>-Description.md` for the project description. Replace `<ProjectName>` with a consistent project identifier throughout the relevant inputs. The `@` prefix in the workflow is the file-reference syntax used by the template. The `quick-fix` skill instead takes a single fix request and needs no project description.
 
 ## Skills
 
 ### `sprint-orchestrator`
 
 Runs the full Plan → Route and Execute → Review → Commit loop, one approved work item at a time, with explicit approval gates before implementation, before staging, and before committing. The project description, implementation plan, and initial task IDs are passed as arguments (or discovered from `*-Description.md` / `*-Implementation-Plan.md`). See `sprint-orchestrator/README.md` for details.
+
+### `quick-fix`
+
+Diagnoses and implements a localized, low-risk fix — a defect, regression, small build/configuration correction, or focused test repair — through a Diagnose → Plan → Implement → Verify → Review → Commit loop with the same approval gates. The fix request is passed as the skill argument. See `quick-fix/README.md` for usage.
+
+Usage:
+
+```
+/quick-fix <issue or defect description>
+```
 
 ## Usage (prompts)
 
@@ -73,7 +83,7 @@ The next work item returns to Stage 1. Requested implementation changes return t
 
 ### Quick fixes
 
-For a localized, low-risk fix — a defect, regression, small build or configuration correction, or focused test repair — use `Quick-Fix.md` instead of the full planning workflow. Replace the fix-request placeholder with the issue description and run the prompt. It follows the same approval, verification, and commit-gate principles, but skips the phased plan. If diagnosis shows the issue is not a minor fix, it stops and routes back to the full workflow.
+For a localized, low-risk fix — a defect, regression, small build or configuration correction, or focused test repair — use the `quick-fix` skill instead of the full planning workflow. Pass the fix request as the skill argument. It follows the same approval, verification, and commit-gate principles, but skips the phased plan. If diagnosis shows the issue is not a minor fix, it stops and routes back to the full workflow.
 
 ## Approval gates
 
